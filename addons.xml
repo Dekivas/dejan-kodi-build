@@ -4,21 +4,36 @@
          name="DekivaS Build Installer"
          version="1.0.8"
          provider-name="DekivaS">
-
     <requires>
       <import addon="xbmc.python" version="3.0.1"/>
     </requires>
-
-    <extension point="xbmc.python.pluginsource"
-               library="default.py">
+    <extension point="xbmc.python.pluginsource" library="default.py">
       <provides>executable</provides>
     </extension>
-
     <extension point="xbmc.addon.metadata">
       <summary>DekivaS Build Installer</summary>
       <description>Instalacija DekivaS Kodi Build-a</description>
       <platform>all</platform>
     </extension>
+  </addon>
 
+  <addon id="service.dekivas.androidinstaller"
+         name="DekivaS Android Installer"
+         version="0.1.46"
+         provider-name="DekivaS">
+    <requires>
+      <import addon="xbmc.python" version="3.0.1"/>
+    </requires>
+    <extension point="xbmc.python.script" library="script.py">
+      <provides>executable</provides>
+    </extension>
+    <extension point="xbmc.service" library="service.py" start="startup"/>
+    <extension point="xbmc.addon.metadata">
+      <summary>DekivaS Android Kodi 21 installer</summary>
+      <description>Installs the DekivaS Build and selects Android binary packages matching the running Kodi ABI.</description>
+      <platform>android</platform>
+      <license>GNU GENERAL PUBLIC LICENSE Version 2</license>
+      <source>https://github.com/Dekivas/dejan-kodi-build</source>
+    </extension>
   </addon>
 </addons>
