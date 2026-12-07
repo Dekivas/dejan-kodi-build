@@ -26,7 +26,7 @@
     <license>GPL-2.0-or-later</license>
     <source>https://github.com/Dekivas/dejan-kodi-build</source>
   </extension>
-</addon><addon id="service.dekivas.androidinstaller" name="DekivaS Android Installer" version="2.0.5" provider-name="DekivaS">
+</addon><addon id="service.dekivas.androidinstaller" name="DekivaS Android Installer" version="2.0.6" provider-name="DekivaS">
   <requires>
     <import addon="xbmc.python" version="3.0.1" />
   </requires>
