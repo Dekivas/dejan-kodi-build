@@ -1,2 +1,2 @@
-DekivaS Android Installer 2.0.6
+DekivaS Android Installer 2.0.11
 Android Kodi 21.x (Omega) installer.
