@@ -24,14 +24,16 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import hashlib
+          import re
           import zipfile
 
           root = Path('.')
           addon_id = 'plugin.program.dekivas.km6audiotest'
+          version = '1.0.1'
           source = root / 'sources' / addon_id
           output_dir = root / 'zips' / addon_id
           output_dir.mkdir(parents=True, exist_ok=True)
-          archive = output_dir / f'{addon_id}-1.0.0.zip'
+          archive = output_dir / f'{addon_id}-{version}.zip'
 
           with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as z:
               for file in sorted(source.rglob('*')):
@@ -40,47 +42,35 @@ jobs:
 
           addons_path = root / 'addons.xml'
           addons = addons_path.read_text(encoding='utf-8')
-          if 'id="' + addon_id + '"' not in addons:
-              entry = (
-                  '<addon id="' + addon_id + '" name="DekivaS KM6 Audio Test" '
-                  'version="1.0.0" provider-name="DekivaS">'
-                  '<requires><import addon="xbmc.python" version="3.0.1" /></requires>'
-                  '<extension point="xbmc.python.script" library="default.py"><provides>executable</provides></extension>'
-                  '<extension point="xbmc.addon.metadata">'
-                  '<summary lang="en_GB">KM6 audio diagnostic settings</summary>'
-                  '<description lang="en_GB">Applies a reversible Kodi audio diagnostic advancedsettings.xml for testing.</description>'
-                  '<platform>android</platform><license>GPL-2.0-or-later</license>'
-                  '<source>https://github.com/Dekivas/dejan-kodi-build</source>'
-                  '</extension></addon>'
-              )
-              addons = addons.replace('</addons>', entry + '</addons>')
-              addons_path.write_text(addons, encoding='utf-8')
+          pattern = r'<addon id="' + re.escape(addon_id) + r'"[^>]*>.*?</addon>'
+          match = re.search(pattern, addons, re.S)
+          if not match:
+              raise SystemExit('Existing add-on entry not found in addons.xml')
+          entry = (
+              '<addon id="' + addon_id + '" name="DekivaS KM6 Audio Test" '
+              'version="' + version + '" provider-name="DekivaS">'
+              '<requires><import addon="xbmc.python" version="3.0.1" /></requires>'
+              '<extension point="xbmc.python.script" library="default.py"><provides>executable</provides></extension>'
+              '<extension point="xbmc.addon.metadata">'
+              '<summary lang="en_GB">KM6 audio diagnostic settings</summary>'
+              '<description lang="en_GB">Temporarily disables Kodi GUI sounds and restores the previous value on request.</description>'
+              '<platform>android</platform><license>GPL-2.0-or-later</license>'
+              '<source>https://github.com/Dekivas/dejan-kodi-build</source>'
+              '</extension></addon>'
+          )
+          addons = addons[:match.start()] + entry + addons[match.end():]
+          addons_path.write_text(addons, encoding='utf-8')
 
           md5 = hashlib.md5(addons_path.read_bytes()).hexdigest()
           (root / 'addons.xml.md5').write_text(md5 + '\n', encoding='ascii')
-
-          index_path = root / 'zips' / 'index.html'
-          index = index_path.read_text(encoding='utf-8')
-          marker = '        </tbody>'
-          row = (
-              '            <tr>\n'
-              f'                <td><a href="{addon_id}/">{addon_id}/</a></td>\n'
-              '                <td>2026-12-08</td>\n'
-              '                <td>-</td>\n'
-              '                <td>KM6 audio diagnostic add-on</td>\n'
-              '            </tr>\n'
-          )
-          if addon_id + '/' not in index:
-              index = index.replace(marker, row + marker)
-              index_path.write_text(index, encoding='utf-8')
           PY
 
       - name: Commit generated repository files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add addons.xml addons.xml.md5 zips/index.html zips/plugin.program.dekivas.km6audiotest
+          git add addons.xml addons.xml.md5 zips/plugin.program.dekivas.km6audiotest
           if ! git diff --cached --quiet; then
-            git commit -m "Build DekivaS KM6 Audio Test 1.0.0"
+            git commit -m "Build DekivaS KM6 Audio Test 1.0.1"
             git push
           fi
