@@ -1,79 +1,76 @@
 # -*- coding: utf-8 -*-
+import json
+import os
 import xbmc
+import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
-ADDON_ID = 'plugin.program.dekivas.km6audiotest'
-XML = (
-    '<?xml version="1.0" encoding="utf-8"?>\n'
-    '<advancedsettings>\n'
-    '  <audio>\n'
-    '    <superviseaudiodelay>true</superviseaudiodelay>\n'
-    '  </audio>\n'
-    '</advancedsettings>\n'
-)
+ADDON = xbmcaddon.Addon()
+SETTING = 'audiooutput.guisoundmode'
+BACKUP = xbmcvfs.translatePath(ADDON.getAddonInfo('profile') + 'guisoundmode-backup.json')
+DIALOG = xbmcgui.Dialog()
 
-def log(message):
-    xbmc.log('[DekivaS KM6 Audio Test] ' + message, xbmc.LOGINFO)
+def rpc(method, params=None):
+    payload = {'jsonrpc': '2.0', 'id': 1, 'method': method}
+    if params is not None:
+        payload['params'] = params
+    result = json.loads(xbmc.executeJSONRPC(json.dumps(payload)))
+    if 'error' in result:
+        raise RuntimeError(result['error'].get('message', str(result['error'])))
+    return result.get('result')
 
-def read_file(path):
-    f = xbmcvfs.File(path, 'r')
+def save_backup(value):
+    xbmcvfs.mkdirs(os.path.dirname(BACKUP))
+    f = xbmcvfs.File(BACKUP, 'w')
     try:
-        return f.read()
+        f.write(json.dumps({'value': value}))
     finally:
         f.close()
 
-def write_file(path, content):
-    f = xbmcvfs.File(path, 'w')
+def read_backup():
+    f = xbmcvfs.File(BACKUP, 'r')
     try:
-        f.write(content)
+        return json.loads(f.read()).get('value')
     finally:
         f.close()
 
 def main():
-    path = xbmcvfs.translatePath('special://userdata/advancedsettings.xml')
-    dialog = xbmcgui.Dialog()
-
-    if xbmcvfs.exists(path):
-        try:
-            current = read_file(path)
-        except Exception as exc:
-            dialog.ok('DekivaS KM6 Audio Test', 'Ne mogu da procitam postojeći advancedsettings.xml.', str(exc))
-            return
-
-        if current.strip() != XML.strip():
-            dialog.ok(
-                'DekivaS KM6 Audio Test',
-                'Postoji advancedsettings.xml koji nije napravio ovaj test.',
-                'Nisam ga menjao da ne bih poremetio postojeća podešavanja.'
-            )
-            return
-
-        if dialog.yesno(
-            'DekivaS KM6 Audio Test',
-            'Dijagnostička postavka je već aktivna.',
-            'Da li želiš da je uklonim?'
-        ):
-            if xbmcvfs.delete(path):
-                dialog.ok('DekivaS KM6 Audio Test', 'Test postavka je uklonjena.', 'Restartuj Kodi da bi promena važila.')
-                log('Diagnostic advancedsettings.xml removed.')
-            else:
-                dialog.ok('DekivaS KM6 Audio Test', 'Nisam uspeo da uklonim test fajl.')
-        return
-
     try:
-        write_file(path, XML)
-        log('Diagnostic advancedsettings.xml created.')
-        if dialog.yesno(
-            'DekivaS KM6 Audio Test',
-            'Dijagnostički fajl je napravljen.',
-            'Kodi mora da se restartuje da bi ga učitao.',
-            'Restartovati Kodi sada?'
-        ):
-            xbmc.executebuiltin('RestartApp')
+        if xbmcvfs.exists(BACKUP):
+            if DIALOG.yesno('DekivaS KM6 Audio Test 1.0.1',
+                            'Test isključenih zvukova menija je aktivan.',
+                            'Da li želiš da vratim prethodno podešavanje?'):
+                previous = read_backup()
+                ok = rpc('Settings.SetSettingValue', {'setting': SETTING, 'value': previous})
+                if ok:
+                    xbmcvfs.delete(BACKUP)
+                    DIALOG.ok('DekivaS KM6 Audio Test', 'Prethodno podešavanje je vraćeno.')
+                else:
+                    DIALOG.ok('DekivaS KM6 Audio Test', 'Kodi nije prihvatio vraćanje podešavanja.')
+            return
+
+        current = rpc('Settings.GetSettingValue', {'setting': SETTING})
+        if not isinstance(current, dict) or 'value' not in current:
+            raise RuntimeError('Kodi nije vratio trenutnu vrednost ' + SETTING)
+        previous = current['value']
+        if previous == 0:
+            DIALOG.ok('DekivaS KM6 Audio Test', 'Zvukovi menija su već isključeni.', 
+                      'Nije potrebna izmena. Proveri reprodukciju.')
+            return
+
+        ok = rpc('Settings.SetSettingValue', {'setting': SETTING, 'value': 0})
+        if ok:
+            save_backup(previous)
+            DIALOG.ok('DekivaS KM6 Audio Test 1.0.1',
+                      'Zvukovi Kodi menija su privremeno isključeni.',
+                      'Odmah proveri da li prekidi zvuka tokom videa i dalje postoje.',
+                      'Pokreni isti dodatak ponovo da vratiš prethodno podešavanje.')
+        else:
+            DIALOG.ok('DekivaS KM6 Audio Test', 'Kodi nije prihvatio izmenu podešavanja.')
     except Exception as exc:
-        log('ERROR: ' + str(exc))
-        dialog.ok('DekivaS KM6 Audio Test', 'Nisam uspeo da napravim dijagnostički fajl.', str(exc))
+        xbmc.log('[DekivaS KM6 Audio Test] ERROR: ' + str(exc), xbmc.LOGERROR)
+        DIALOG.ok('DekivaS KM6 Audio Test', 'Test nije mogao da se izvrši.', str(exc))
 
 if __name__ == '__main__':
     main()
