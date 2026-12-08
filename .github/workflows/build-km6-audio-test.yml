@@ -29,7 +29,7 @@ jobs:
 
           root = Path('.')
           addon_id = 'plugin.program.dekivas.km6audiotest'
-          version = '1.0.1'
+          version = '1.0.2'
           source = root / 'sources' / addon_id
           output_dir = root / 'zips' / addon_id
           output_dir.mkdir(parents=True, exist_ok=True)
@@ -53,7 +53,7 @@ jobs:
               '<extension point="xbmc.python.script" library="default.py"><provides>executable</provides></extension>'
               '<extension point="xbmc.addon.metadata">'
               '<summary lang="en_GB">KM6 audio diagnostic settings</summary>'
-              '<description lang="en_GB">Temporarily disables Kodi GUI sounds and restores the previous value on request.</description>'
+              '<description lang="en_GB">Temporarily switches to Kodi Estuary skin and restores the previous skin on request.</description>'
               '<platform>android</platform><license>GPL-2.0-or-later</license>'
               '<source>https://github.com/Dekivas/dejan-kodi-build</source>'
               '</extension></addon>'
@@ -62,7 +62,7 @@ jobs:
           addons_path.write_text(addons, encoding='utf-8')
 
           md5 = hashlib.md5(addons_path.read_bytes()).hexdigest()
-          (root / 'addons.xml.md5').write_text(md5 + '\n', encoding='ascii')
+          (root / 'addons.xml.md5').write_text(md5 + '\\n', encoding='ascii')
           PY
 
       - name: Commit generated repository files
@@ -71,6 +71,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add addons.xml addons.xml.md5 zips/plugin.program.dekivas.km6audiotest
           if ! git diff --cached --quiet; then
-            git commit -m "Build DekivaS KM6 Audio Test 1.0.1"
+            git commit -m "Build DekivaS KM6 Audio Test 1.0.2"
             git push
           fi
