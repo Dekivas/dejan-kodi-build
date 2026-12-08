@@ -41,4 +41,4 @@
     <license>GPL-2.0-or-later</license>
     <source>https://github.com/Dekivas/dejan-kodi-build</source>
   </extension>
-</addon><addon id="plugin.program.dekivas.km6audiotest" name="DekivaS KM6 Audio Test" version="1.0.2" provider-name="DekivaS"><requires><import addon="xbmc.python" version="3.0.1" /></requires><extension point="xbmc.python.script" library="default.py"><provides>executable</provides></extension><extension point="xbmc.addon.metadata"><summary lang="en_GB">KM6 audio diagnostic settings</summary><description lang="en_GB">Temporarily switches to Kodi Estuary skin and restores the previous skin on request.</description><platform>android</platform><license>GPL-2.0-or-later</license><source>https://github.com/Dekivas/dejan-kodi-build</source></extension></addon></addons>
+</addon></addons>
