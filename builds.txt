@@ -1,9 +1,9 @@
 <builds>
     <build
         name="DekivaS Master"
-        version="2026.12.07"
+        version="2026.12.13"
         kodi="21"
-        url="https://github.com/Dekivas/dejan-kodi-build/releases/download/dekivas-master-2026-12-07/DekivaS-Windows-Master.zip"
+        url="https://github.com/Dekivas/dejan-kodi-build/releases/download/dekivas-master-2026-12-13/DekivaS-Windows-Master.zip"
         gui=""
         theme=""
         icon=""
