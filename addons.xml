@@ -1,5 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
-<addons><addon id="repository.dekivas" name="DekivaS Repository" version="1.0.2" provider-name="DekivaS">
+<addons>
+<addon id="repository.dekivas" name="DekivaS Repository" version="1.0.2" provider-name="DekivaS">
     <extension point="xbmc.addon.repository">
         <dir>
             <info compressed="false">https://raw.githubusercontent.com/Dekivas/dejan-kodi-build/main/addons.xml</info>
@@ -12,13 +13,15 @@
         <description>DekivaS Kodi Repository</description>
         <platform>all</platform>
     </extension>
-</addon><addon id="plugin.program.dekivas.installer" name="DekivaS Windows Installer" version="2.1.4" provider-name="DekivaS">
+</addon>
+<addon id="plugin.program.dekivas.installer" name="DekivaS Windows Installer" version="2.1.8" provider-name="DekivaS">
   <requires>
     <import addon="xbmc.python" version="3.0.0" />
   </requires>
   <extension point="xbmc.python.pluginsource" library="default.py">
     <provides>executable</provides>
   </extension>
+  <extension point="xbmc.service" library="service.py" start="startup" />
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">DekivaS Windows Installer</summary>
     <description lang="en_GB">DekivaS Master installer for Kodi 21 Omega.</description>
@@ -26,117 +29,8 @@
     <license>GPL-2.0-or-later</license>
     <source>https://github.com/Dekivas/dejan-kodi-build</source>
   </extension>
-</addon><addon id="service.dekivas.androidinstaller" name="DekivaS Android Installer" version="2.0.11" provider-name="DekivaS">
-  <requires>
-    <import addon="xbmc.python" version="3.0.1" />
-  </requires>
-  <extension point="xbmc.python.script" library="script.py">
-    <provides>executable</provides>
-  </extension>
-  <extension point="xbmc.service" library="service.py" start="startup" />
-  <extension point="xbmc.addon.metadata">
-    <summary lang="en_GB">DekivaS Android Master Installer</summary>
-    <description lang="en_GB">Installs the DekivaS Master package for Kodi 21 Omega and applies settings after restart.</description>
-    <size>18736</size>
-    <platform>android</platform>
-    <license>GPL-2.0-or-later</license>
-    <source>https://github.com/Dekivas/dejan-kodi-build</source>
-  </extension>
-</addon><addon id="service.dekivas.androidinstaller" name="DekivaS Android Installer" version="2.0.12" provider-name="DekivaS">
-  <requires>
-    <import addon="xbmc.python" version="3.0.1" />
-  </requires>
-  <extension point="xbmc.python.script" library="script.py">
-    <provides>executable</provides>
-  </extension>
-  <extension point="xbmc.service" library="service.py" start="startup" />
-  <extension point="xbmc.addon.metadata">
-    <summary lang="en_GB">DekivaS Android Master Installer</summary>
-    <description lang="en_GB">Installs the DekivaS Master package for Kodi 21 Omega and applies settings after restart.</description>
-    <size>18713</size>
-    <platform>android</platform>
-    <license>GPL-2.0-or-later</license>
-    <source>https://github.com/Dekivas/dejan-kodi-build</source>
-  </extension>
-</addon><addon id="service.dekivas.androidinstaller" name="DekivaS Android Installer" version="2.0.13" provider-name="DekivaS">
-  <requires>
-    <import addon="xbmc.python" version="3.0.1" />
-  </requires>
-  <extension point="xbmc.python.script" library="script.py">
-    <provides>executable</provides>
-  </extension>
-  <extension point="xbmc.service" library="service.py" start="startup" />
-  <extension point="xbmc.addon.metadata">
-    <summary lang="en_GB">DekivaS Android Master Installer</summary>
-    <description lang="en_GB">Installs the DekivaS Master package for Kodi 21 Omega and applies settings after restart.</description>
-    <size>17442</size>
-    <platform>android</platform>
-    <license>GPL-2.0-or-later</license>
-    <source>https://github.com/Dekivas/dejan-kodi-build</source>
-  </extension>
-</addon><addon id="service.dekivas.androidinstaller" name="DekivaS Android Installer" version="2.0.14" provider-name="DekivaS">
-  <requires>
-    <import addon="xbmc.python" version="3.0.1" />
-  </requires>
-  <extension point="xbmc.python.script" library="script.py">
-    <provides>executable</provides>
-  </extension>
-  <extension point="xbmc.service" library="service.py" start="startup" />
-  <extension point="xbmc.addon.metadata">
-    <summary lang="en_GB">DekivaS Android Master Installer</summary>
-    <description lang="en_GB">Installs the DekivaS Master package for Kodi 21 Omega and applies settings after restart.</description>
-    <size>17530</size>
-    <platform>android</platform>
-    <license>GPL-2.0-or-later</license>
-    <source>https://github.com/Dekivas/dejan-kodi-build</source>
-  </extension>
-</addon><addon id="service.dekivas.androidinstaller" name="DekivaS Android Installer" version="2.0.15" provider-name="DekivaS">
-  <requires>
-    <import addon="xbmc.python" version="3.0.1" />
-  </requires>
-  <extension point="xbmc.python.script" library="script.py">
-    <provides>executable</provides>
-  </extension>
-  <extension point="xbmc.service" library="service.py" start="startup" />
-  <extension point="xbmc.addon.metadata">
-    <summary lang="en_GB">DekivaS Android Master Installer</summary>
-    <description lang="en_GB">Installs the DekivaS Master package for Kodi 21 Omega and applies settings after restart.</description>
-    <size>17723</size>
-    <platform>android</platform>
-    <license>GPL-2.0-or-later</license>
-    <source>https://github.com/Dekivas/dejan-kodi-build</source>
-  </extension>
-</addon><addon id="service.dekivas.androidinstaller" name="DekivaS Android Installer" version="2.0.16" provider-name="DekivaS">
-  <requires>
-    <import addon="xbmc.python" version="3.0.1" />
-  </requires>
-  <extension point="xbmc.python.script" library="script.py">
-    <provides>executable</provides>
-  </extension>
-  <extension point="xbmc.service" library="service.py" start="startup" />
-  <extension point="xbmc.addon.metadata">
-    <summary lang="en_GB">DekivaS Android Master Installer</summary>
-    <description lang="en_GB">Installs the DekivaS Master package for Kodi 21 Omega and applies settings after restart.</description>
-    <size>17710</size>
-    <platform>android</platform>
-    <license>GPL-2.0-or-later</license>
-    <source>https://github.com/Dekivas/dejan-kodi-build</source>
-  </extension>
-</addon><addon id="plugin.program.dekivas.installer" name="DekivaS Windows Installer" version="2.1.5" provider-name="DekivaS">
-  <requires>
-    <import addon="xbmc.python" version="3.0.0" />
-  </requires>
-  <extension point="xbmc.python.pluginsource" library="default.py">
-    <provides>executable</provides>
-  </extension>
-  <extension point="xbmc.addon.metadata">
-    <summary lang="en_GB">DekivaS Windows Installer</summary>
-    <description lang="en_GB">DekivaS Master installer for Kodi 21 Omega.</description>
-    <platform>all</platform>
-    <license>GPL-2.0-or-later</license>
-    <source>https://github.com/Dekivas/dejan-kodi-build</source>
-  </extension>
-</addon><addon id="service.dekivas.androidinstaller" name="DekivaS Android Installer" version="2.0.17" provider-name="DekivaS">
+</addon>
+<addon id="service.dekivas.androidinstaller" name="DekivaS Android Installer" version="2.0.17" provider-name="DekivaS">
   <requires>
     <import addon="xbmc.python" version="3.0.1" />
   </requires>
@@ -152,4 +46,5 @@
     <license>GPL-2.0-or-later</license>
     <source>https://github.com/Dekivas/dejan-kodi-build</source>
   </extension>
-</addon></addons>
+</addon>
+</addons>
