@@ -37,6 +37,7 @@
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">DekivaS Android Master Installer</summary>
     <description lang="en_GB">Installs the DekivaS Master package for Kodi 21 Omega and applies settings after restart.</description>
+    <size>18736</size>
     <platform>android</platform>
     <license>GPL-2.0-or-later</license>
     <source>https://github.com/Dekivas/dejan-kodi-build</source>
@@ -52,6 +53,7 @@
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">DekivaS Android Master Installer</summary>
     <description lang="en_GB">Installs the DekivaS Master package for Kodi 21 Omega and applies settings after restart.</description>
+    <size>18713</size>
     <platform>android</platform>
     <license>GPL-2.0-or-later</license>
     <source>https://github.com/Dekivas/dejan-kodi-build</source>
@@ -67,6 +69,7 @@
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">DekivaS Android Master Installer</summary>
     <description lang="en_GB">Installs the DekivaS Master package for Kodi 21 Omega and applies settings after restart.</description>
+    <size>17442</size>
     <platform>android</platform>
     <license>GPL-2.0-or-later</license>
     <source>https://github.com/Dekivas/dejan-kodi-build</source>
@@ -82,6 +85,7 @@
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">DekivaS Android Master Installer</summary>
     <description lang="en_GB">Installs the DekivaS Master package for Kodi 21 Omega and applies settings after restart.</description>
+    <size>17530</size>
     <platform>android</platform>
     <license>GPL-2.0-or-later</license>
     <source>https://github.com/Dekivas/dejan-kodi-build</source>
