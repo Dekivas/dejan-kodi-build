@@ -46,4 +46,19 @@
     <source>https://github.com/Dekivas/dejan-kodi-build</source>
   </extension>
 </addon>
+<addon id="script.dekivas.cleaner" name="DekivaS Cleaner" version="0.1.4" provider-name="DekivaS">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0" />
+  </requires>
+  <extension point="xbmc.python.script" library="default.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">DekivaS Cleaner</summary>
+    <description lang="en_GB">Clears Kodi cache and provides Fresh Start Kodi on Windows and Android.</description>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <source>https://github.com/Dekivas/dejan-kodi-build</source>
+  </extension>
+</addon>
 </addons>
